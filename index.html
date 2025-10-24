@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microcurso: Riesgos Dinámicos para Conductores de Carga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-danger {
+            animation: pulseDanger 2s infinite;
+        }
+        @keyframes pulseDanger {
+            0%, 100% { background-color: #ef4444; }
+            50% { background-color: #dc2626; }
+        }
+        .truck-animation {
+            animation: truckMove 3s ease-in-out infinite;
+        }
+        @keyframes truckMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 min-h-full text-white">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="flex items-center justify-center mb-4">
+                <div class="text-6xl mr-4 truck-animation">🚛</div>
+                <div>
+                    <h1 class="text-4xl font-bold text-yellow-400">Riesgos Dinámicos</h1>
+                    <p class="text-xl text-blue-200">Microcurso para Conductores de Carga</p>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="bg-blue-700 rounded-full h-3 max-w-md mx-auto">
+                <div id="progressBar" class="bg-yellow-400 h-3 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+            <p id="progressText" class="text-sm mt-2 text-blue-200">Módulo 1 de 5</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="mainContent" class="max-w-4xl mx-auto">
+            <!-- Module 1: Introduction -->
+            <div id="module1" class="module fade-in">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-6">
+                    <h2 class="text-3xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <span class="text-4xl mr-3">⚠️</span>
+                        ¿Qué son los Riesgos Dinámicos?
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-lg mb-4 leading-relaxed">
+                                Los riesgos dinámicos son situaciones peligrosas que <strong class="text-yellow-400">cambian constantemente</strong> mientras conduces. A diferencia de los riesgos estáticos, estos requieren tu atención continua.
+                            </p>
+                            
+                            <div class="bg-red-500/20 border-l-4 border-red-500 p-4 rounded">
+                                <h3 class="font-bold text-red-300 mb-2">🚨 Dato Importante</h3>
+                                <p>El 78% de los accidentes de carga ocurren por no identificar riesgos dinámicos a tiempo.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-blue-500/20 p-4 rounded-lg">
+                                <h4 class="font-bold text-blue-300 mb-2">🔄 Riesgos Dinámicos</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Tráfico cambiante</li>
+                                    <li>• Condiciones climáticas</li>
+                                    <li>• Estado de la carga</li>
+                                    <li>• Fatiga del conductor</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-500/20 p-4 rounded-lg">
+                                <h4 class="font-bold text-gray-300 mb-2">⚫ Riesgos Estáticos</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Señales de tránsito</li>
+                                    <li>• Curvas peligrosas</li>
+                                    <li>• Puentes bajos</li>
+                                    <li>• Zonas escolares</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="nextModule()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105">
+                        Continuar al Módulo 2 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Module 2: Traffic Simulation -->
+            <div id="module2" class="module hidden">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-6">
+                    <h2 class="text-3xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <span class="text-4xl mr-3">🚦</span>
+                        Simulación: Riesgos en el Tráfico
+                    </h2>
+                    
+                    <div class="bg-gray-800 rounded-lg p-6 mb-6">
+                        <div class="relative h-64 bg-gray-600 rounded-lg overflow-hidden">
+                            <!-- Road -->
+                            <div class="absolute bottom-0 w-full h-20 bg-gray-700">
+                                <div class="absolute top-1/2 w-full h-1 bg-yellow-400 transform -translate-y-1/2"></div>
+                            </div>
+                            
+                            <!-- Your Truck -->
+                            <div id="playerTruck" class="absolute bottom-4 left-4 text-4xl transition-all duration-300">🚛</div>
+                            
+                            <!-- Other Vehicles -->
+                            <div id="car1" class="absolute bottom-6 text-2xl transition-all duration-500">🚗</div>
+                            <div id="car2" class="absolute bottom-6 text-2xl transition-all duration-700">🚙</div>
+                            <div id="motorcycle" class="absolute bottom-8 text-xl transition-all duration-400">🏍️</div>
+                        </div>
+                        
+                        <div class="mt-4 text-center">
+                            <p class="mb-4">Observa el tráfico y identifica los riesgos dinámicos:</p>
+                            <button id="startSimulation" onclick="startTrafficSimulation()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg">
+                                Iniciar Simulación
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="riskQuestions" class="hidden space-y-4">
+                        <h3 class="text-xl font-bold text-yellow-400 mb-4">¿Qué riesgos identificaste?</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-3 bg-white/10 p-3 rounded-lg cursor-pointer hover:bg-white/20">
+                                <input type="checkbox" class="risk-checkbox" value="cambio-carril">
+                                <span>Vehículo cambiando de carril sin señalizar</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white/10 p-3 rounded-lg cursor-pointer hover:bg-white/20">
+                                <input type="checkbox" class="risk-checkbox" value="motocicleta">
+                                <span>Motocicleta en punto ciego</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white/10 p-3 rounded-lg cursor-pointer hover:bg-white/20">
+                                <input type="checkbox" class="risk-checkbox" value="frenado-brusco">
+                                <span>Vehículo frenando bruscamente</span>
+                            </label>
+                            <label class="flex items-center space-x-3 bg-white/10 p-3 rounded-lg cursor-pointer hover:bg-white/20">
+                                <input type="checkbox" class="risk-checkbox" value="distancia">
+                                <span>Distancia de seguimiento insuficiente</span>
+                            </label>
+                        </div>
+                        <button onclick="checkTrafficAnswers()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg">
+                            Verificar Respuestas
+                        </button>
+                    </div>
+                    
+                    <div id="trafficResults" class="hidden mt-4"></div>
+                </div>
+                
+                <div class="text-center">
+                    <button id="nextModule2" onclick="nextModule()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105 hidden">
+                        Continuar al Módulo 3 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Module 3: Weather Conditions -->
+            <div id="module3" class="module hidden">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-6">
+                    <h2 class="text-3xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <span class="text-4xl mr-3">🌧️</span>
+                        Condiciones Climáticas Adversas
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-6">
+                        <div class="weather-card bg-blue-500/20 p-6 rounded-lg cursor-pointer hover:bg-blue-500/30 transition-all" onclick="selectWeather('lluvia')">
+                            <div class="text-center">
+                                <div class="text-4xl mb-3">🌧️</div>
+                                <h3 class="font-bold text-blue-300">Lluvia</h3>
+                                <p class="text-sm mt-2">Visibilidad reducida y pavimento resbaladizo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-card bg-gray-500/20 p-6 rounded-lg cursor-pointer hover:bg-gray-500/30 transition-all" onclick="selectWeather('niebla')">
+                            <div class="text-center">
+                                <div class="text-4xl mb-3">🌫️</div>
+                                <h3 class="font-bold text-gray-300">Niebla</h3>
+                                <p class="text-sm mt-2">Visibilidad extremadamente limitada</p>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-card bg-yellow-500/20 p-6 rounded-lg cursor-pointer hover:bg-yellow-500/30 transition-all" onclick="selectWeather('viento')">
+                            <div class="text-center">
+                                <div class="text-4xl mb-3">💨</div>
+                                <h3 class="font-bold text-yellow-300">Viento Fuerte</h3>
+                                <p class="text-sm mt-2">Inestabilidad del vehículo</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="weatherInfo" class="hidden bg-white/10 p-6 rounded-lg mb-6">
+                        <h3 id="weatherTitle" class="text-xl font-bold mb-4"></h3>
+                        <div id="weatherContent"></div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-bold text-yellow-400 mb-3">Pregunta de Evaluación:</h4>
+                            <div id="weatherQuestion"></div>
+                            <div id="weatherOptions" class="space-y-2 mt-4"></div>
+                            <button id="checkWeatherAnswer" onclick="checkWeatherAnswer()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg mt-4 hidden">
+                                Verificar Respuesta
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="weatherResult" class="hidden mt-4"></div>
+                </div>
+                
+                <div class="text-center">
+                    <button id="nextModule3" onclick="nextModule()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105 hidden">
+                        Continuar al Módulo 4 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Module 4: Cargo Management -->
+            <div id="module4" class="module hidden">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-6">
+                    <h2 class="text-3xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <span class="text-4xl mr-3">📦</span>
+                        Gestión Dinámica de la Carga
+                    </h2>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold mb-4">Simulador de Distribución de Peso</h3>
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <div class="relative">
+                                <!-- Truck representation -->
+                                <div class="bg-blue-600 h-20 rounded-lg relative mb-4">
+                                    <div class="absolute top-2 left-2 right-2 bottom-2 bg-gray-700 rounded grid grid-cols-4 gap-1 p-1">
+                                        <div id="cargo1" class="cargo-section bg-green-500 rounded cursor-pointer" onclick="adjustCargo(1)">
+                                            <div class="text-center text-xs font-bold text-white pt-2">25%</div>
+                                        </div>
+                                        <div id="cargo2" class="cargo-section bg-yellow-500 rounded cursor-pointer" onclick="adjustCargo(2)">
+                                            <div class="text-center text-xs font-bold text-white pt-2">35%</div>
+                                        </div>
+                                        <div id="cargo3" class="cargo-section bg-red-500 rounded cursor-pointer" onclick="adjustCargo(3)">
+                                            <div class="text-center text-xs font-bold text-white pt-2">40%</div>
+                                        </div>
+                                        <div id="cargo4" class="cargo-section bg-green-500 rounded cursor-pointer" onclick="adjustCargo(4)">
+                                            <div class="text-center text-xs font-bold text-white pt-2">20%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mb-4">
+                                    <p class="text-sm text-gray-300">Haz clic en cada sección para ajustar la distribución de peso</p>
+                                </div>
+                                
+                                <div id="cargoStatus" class="bg-red-500/20 border border-red-500 p-4 rounded-lg">
+                                    <h4 class="font-bold text-red-300 mb-2">⚠️ Distribución Peligrosa</h4>
+                                    <p class="text-sm">La carga está mal distribuida. Esto puede causar volcamiento en curvas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-500/20 p-4 rounded-lg">
+                            <h4 class="font-bold text-blue-300 mb-3">✅ Buenas Prácticas</h4>
+                            <ul class="text-sm space-y-2">
+                                <li>• Distribuir peso uniformemente</li>
+                                <li>• Cargas pesadas en el centro</li>
+                                <li>• Verificar amarres regularmente</li>
+                                <li>• Ajustar velocidad según carga</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-red-500/20 p-4 rounded-lg">
+                            <h4 class="font-bold text-red-300 mb-3">❌ Riesgos Comunes</h4>
+                            <ul class="text-sm space-y-2">
+                                <li>• Sobrecarga en un extremo</li>
+                                <li>• Amarres flojos</li>
+                                <li>• Carga líquida sin bafles</li>
+                                <li>• No verificar durante el viaje</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="nextModule()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105">
+                        Continuar al Módulo Final →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Module 5: Final Assessment -->
+            <div id="module5" class="module hidden">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-6">
+                    <h2 class="text-3xl font-bold text-yellow-400 mb-6 flex items-center">
+                        <span class="text-4xl mr-3">🎯</span>
+                        Evaluación Final
+                    </h2>
+                    
+                    <div id="finalQuiz">
+                        <div class="space-y-6">
+                            <div class="question-block bg-white/10 p-6 rounded-lg">
+                                <h3 class="font-bold text-lg mb-4">1. ¿Cuál es la principal diferencia entre riesgos dinámicos y estáticos?</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q1" value="a" class="text-yellow-500">
+                                        <span>Los dinámicos son más peligrosos</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q1" value="b" class="text-yellow-500">
+                                        <span>Los dinámicos cambian constantemente durante el viaje</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q1" value="c" class="text-yellow-500">
+                                        <span>Los estáticos no se pueden prevenir</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="question-block bg-white/10 p-6 rounded-lg">
+                                <h3 class="font-bold text-lg mb-4">2. En condiciones de lluvia, ¿qué debes hacer PRIMERO?</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q2" value="a" class="text-yellow-500">
+                                        <span>Acelerar para salir rápido de la zona</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q2" value="b" class="text-yellow-500">
+                                        <span>Reducir velocidad y aumentar distancia de seguimiento</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q2" value="c" class="text-yellow-500">
+                                        <span>Encender las luces altas</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="question-block bg-white/10 p-6 rounded-lg">
+                                <h3 class="font-bold text-lg mb-4">3. ¿Con qué frecuencia debes verificar el estado de tu carga durante un viaje largo?</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q3" value="a" class="text-yellow-500">
+                                        <span>Solo al inicio y al final</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q3" value="b" class="text-yellow-500">
+                                        <span>Cada 2-3 horas o después de maniobras bruscas</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="radio" name="q3" value="c" class="text-yellow-500">
+                                        <span>Una vez al día</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-8">
+                            <button onclick="submitFinalQuiz()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105">
+                                Finalizar Evaluación
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="finalResults" class="hidden">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🏆</div>
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-4">¡Felicitaciones!</h3>
+                            <div id="scoreDisplay" class="text-xl mb-6"></div>
+                            <div class="bg-green-500/20 border border-green-500 p-6 rounded-lg mb-6">
+                                <h4 class="font-bold text-green-300 mb-3">Certificado de Finalización</h4>
+                                <p>Has completado exitosamente el microcurso de Riesgos Dinámicos para Conductores de Transporte de Carga.</p>
+                                <p class="text-sm mt-2 text-green-200">Fecha: <span id="completionDate"></span></p>
+                            </div>
+                            <button onclick="restartCourse()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg">
+                                Reiniciar Curso
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentModule = 1;
+        let totalModules = 5;
+        let cargoWeights = [25, 35, 40, 20];
+        let selectedWeather = '';
+        let weatherAnswers = {
+            lluvia: 'b',
+            niebla: 'c', 
+            viento: 'a'
+        };
+
+        function updateProgress() {
+            const progress = (currentModule / totalModules) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Módulo ${currentModule} de ${totalModules}`;
+        }
+
+        function nextModule() {
+            document.getElementById(`module${currentModule}`).classList.add('hidden');
+            currentModule++;
+            if (currentModule <= totalModules) {
+                document.getElementById(`module${currentModule}`).classList.remove('hidden');
+                document.getElementById(`module${currentModule}`).classList.add('fade-in');
+                updateProgress();
+            }
+        }
+
+        function startTrafficSimulation() {
+            const car1 = document.getElementById('car1');
+            const car2 = document.getElementById('car2');
+            const motorcycle = document.getElementById('motorcycle');
+            
+            // Animate vehicles
+            car1.style.right = '20%';
+            car1.style.transform = 'translateX(50px)';
+            
+            setTimeout(() => {
+                car2.style.right = '40%';
+                car2.style.transform = 'scale(1.2)';
+            }, 1000);
+            
+            setTimeout(() => {
+                motorcycle.style.right = '10%';
+                motorcycle.style.bottom = '32px';
+            }, 1500);
+            
+            setTimeout(() => {
+                document.getElementById('riskQuestions').classList.remove('hidden');
+                document.getElementById('startSimulation').classList.add('hidden');
+            }, 3000);
+        }
+
+        function checkTrafficAnswers() {
+            const checkboxes = document.querySelectorAll('.risk-checkbox:checked');
+            const correctAnswers = ['cambio-carril', 'motocicleta', 'frenado-brusco'];
+            const userAnswers = Array.from(checkboxes).map(cb => cb.value);
+            
+            let score = 0;
+            correctAnswers.forEach(answer => {
+                if (userAnswers.includes(answer)) score++;
+            });
+            
+            const resultsDiv = document.getElementById('trafficResults');
+            resultsDiv.classList.remove('hidden');
+            
+            if (score >= 2) {
+                resultsDiv.innerHTML = `
+                    <div class="bg-green-500/20 border border-green-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-green-300 mb-2">¡Excelente! ${score}/3 correctas</h4>
+                        <p>Has identificado correctamente los principales riesgos dinámicos en el tráfico.</p>
+                    </div>
+                `;
+                document.getElementById('nextModule2').classList.remove('hidden');
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="bg-yellow-500/20 border border-yellow-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-yellow-300 mb-2">Puedes mejorar: ${score}/3 correctas</h4>
+                        <p>Recuerda: observa cambios de carril, puntos ciegos y comportamientos erráticos de otros conductores.</p>
+                        <button onclick="startTrafficSimulation()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1 px-4 rounded mt-2">
+                            Intentar de nuevo
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function selectWeather(weather) {
+            selectedWeather = weather;
+            const weatherInfo = document.getElementById('weatherInfo');
+            const weatherTitle = document.getElementById('weatherTitle');
+            const weatherContent = document.getElementById('weatherContent');
+            const weatherQuestion = document.getElementById('weatherQuestion');
+            const weatherOptions = document.getElementById('weatherOptions');
+            
+            weatherInfo.classList.remove('hidden');
+            
+            const weatherData = {
+                lluvia: {
+                    title: '🌧️ Conducción en Lluvia',
+                    content: `
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-bold text-blue-300 mb-2">Riesgos Principales:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Aquaplaning (hidroplaneo)</li>
+                                    <li>• Visibilidad reducida</li>
+                                    <li>• Distancia de frenado aumentada</li>
+                                    <li>• Pérdida de tracción</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-green-300 mb-2">Medidas Preventivas:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Reducir velocidad 20-30%</li>
+                                    <li>• Aumentar distancia de seguimiento</li>
+                                    <li>• Usar luces bajas</li>
+                                    <li>• Evitar frenadas bruscas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `,
+                    question: 'Si experimentas aquaplaning, ¿qué debes hacer?',
+                    options: [
+                        { text: 'Acelerar para salir rápido', value: 'a' },
+                        { text: 'Mantener el volante firme y levantar el pie del acelerador gradualmente', value: 'b' },
+                        { text: 'Frenar inmediatamente', value: 'c' }
+                    ]
+                },
+                niebla: {
+                    title: '🌫️ Conducción en Niebla',
+                    content: `
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-bold text-gray-300 mb-2">Riesgos Principales:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Visibilidad casi nula</li>
+                                    <li>• Desorientación espacial</li>
+                                    <li>• Colisiones múltiples</li>
+                                    <li>• Dificultad para juzgar distancias</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-green-300 mb-2">Medidas Preventivas:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Usar luces antiniebla</li>
+                                    <li>• Velocidad muy reducida</li>
+                                    <li>• Seguir líneas del pavimento</li>
+                                    <li>• Considerar detenerse</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `,
+                    question: 'En niebla densa, ¿cuál es la mejor estrategia?',
+                    options: [
+                        { text: 'Seguir muy cerca al vehículo de adelante', value: 'a' },
+                        { text: 'Usar luces altas para ver mejor', value: 'b' },
+                        { text: 'Detenerse en un lugar seguro hasta que mejore la visibilidad', value: 'c' }
+                    ]
+                },
+                viento: {
+                    title: '💨 Conducción con Viento Fuerte',
+                    content: `
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-bold text-yellow-300 mb-2">Riesgos Principales:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Desestabilización del vehículo</li>
+                                    <li>• Volcamiento en vehículos altos</li>
+                                    <li>• Objetos voladores</li>
+                                    <li>• Pérdida de control</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-green-300 mb-2">Medidas Preventivas:</h5>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Reducir velocidad significativamente</li>
+                                    <li>• Sujetar firmemente el volante</li>
+                                    <li>• Evitar adelantamientos</li>
+                                    <li>• Alejarse de vehículos altos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `,
+                    question: 'Con viento lateral fuerte, ¿qué velocidad es recomendable?',
+                    options: [
+                        { text: 'Reducir velocidad al menos 40-50%', value: 'a' },
+                        { text: 'Mantener velocidad normal', value: 'b' },
+                        { text: 'Aumentar velocidad para mayor estabilidad', value: 'c' }
+                    ]
+                }
+            };
+            
+            const data = weatherData[weather];
+            weatherTitle.textContent = data.title;
+            weatherContent.innerHTML = data.content;
+            weatherQuestion.textContent = data.question;
+            
+            weatherOptions.innerHTML = '';
+            data.options.forEach(option => {
+                weatherOptions.innerHTML += `
+                    <label class="flex items-center space-x-3 bg-white/10 p-3 rounded-lg cursor-pointer hover:bg-white/20">
+                        <input type="radio" name="weatherQ" value="${option.value}" class="text-yellow-500">
+                        <span>${option.text}</span>
+                    </label>
+                `;
+            });
+            
+            document.getElementById('checkWeatherAnswer').classList.remove('hidden');
+        }
+
+        function checkWeatherAnswer() {
+            const selectedAnswer = document.querySelector('input[name="weatherQ"]:checked');
+            if (!selectedAnswer) return;
+            
+            const correct = weatherAnswers[selectedWeather];
+            const resultDiv = document.getElementById('weatherResult');
+            resultDiv.classList.remove('hidden');
+            
+            if (selectedAnswer.value === correct) {
+                resultDiv.innerHTML = `
+                    <div class="bg-green-500/20 border border-green-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-green-300 mb-2">¡Correcto! 🎉</h4>
+                        <p>Has demostrado conocer las medidas adecuadas para esta condición climática.</p>
+                    </div>
+                `;
+                document.getElementById('nextModule3').classList.remove('hidden');
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="bg-red-500/20 border border-red-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-red-300 mb-2">Respuesta incorrecta</h4>
+                        <p>Revisa las medidas preventivas y vuelve a intentar.</p>
+                        <button onclick="document.getElementById('weatherResult').classList.add('hidden')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1 px-4 rounded mt-2">
+                            Intentar de nuevo
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function adjustCargo(section) {
+            const weights = [20, 25, 30, 35, 40];
+            const currentWeight = cargoWeights[section - 1];
+            const currentIndex = weights.indexOf(currentWeight);
+            const newIndex = (currentIndex + 1) % weights.length;
+            cargoWeights[section - 1] = weights[newIndex];
+            
+            const cargoElement = document.getElementById(`cargo${section}`);
+            cargoElement.querySelector('div').textContent = `${weights[newIndex]}%`;
+            
+            // Update color based on weight
+            cargoElement.className = 'cargo-section rounded cursor-pointer';
+            if (weights[newIndex] <= 25) {
+                cargoElement.classList.add('bg-green-500');
+            } else if (weights[newIndex] <= 35) {
+                cargoElement.classList.add('bg-yellow-500');
+            } else {
+                cargoElement.classList.add('bg-red-500');
+            }
+            
+            checkCargoDistribution();
+        }
+
+        function checkCargoDistribution() {
+            const total = cargoWeights.reduce((a, b) => a + b, 0);
+            const maxWeight = Math.max(...cargoWeights);
+            const minWeight = Math.min(...cargoWeights);
+            const difference = maxWeight - minWeight;
+            
+            const statusDiv = document.getElementById('cargoStatus');
+            
+            if (difference <= 15 && total <= 120) {
+                statusDiv.className = 'bg-green-500/20 border border-green-500 p-4 rounded-lg';
+                statusDiv.innerHTML = `
+                    <h4 class="font-bold text-green-300 mb-2">✅ Distribución Correcta</h4>
+                    <p class="text-sm">La carga está bien distribuida. Diferencia máxima: ${difference}%</p>
+                `;
+            } else if (difference <= 25) {
+                statusDiv.className = 'bg-yellow-500/20 border border-yellow-500 p-4 rounded-lg';
+                statusDiv.innerHTML = `
+                    <h4 class="font-bold text-yellow-300 mb-2">⚠️ Distribución Aceptable</h4>
+                    <p class="text-sm">Puedes mejorar la distribución. Diferencia: ${difference}%</p>
+                `;
+            } else {
+                statusDiv.className = 'bg-red-500/20 border border-red-500 p-4 rounded-lg';
+                statusDiv.innerHTML = `
+                    <h4 class="font-bold text-red-300 mb-2">❌ Distribución Peligrosa</h4>
+                    <p class="text-sm">La carga está mal distribuida. Diferencia: ${difference}%</p>
+                `;
+            }
+        }
+
+        function submitFinalQuiz() {
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked')?.value,
+                q2: document.querySelector('input[name="q2"]:checked')?.value,
+                q3: document.querySelector('input[name="q3"]:checked')?.value
+            };
+            
+            const correctAnswers = { q1: 'b', q2: 'b', q3: 'b' };
+            let score = 0;
+            
+            Object.keys(answers).forEach(q => {
+                if (answers[q] === correctAnswers[q]) score++;
+            });
+            
+            const percentage = Math.round((score / 3) * 100);
+            
+            document.getElementById('finalQuiz').classList.add('hidden');
+            document.getElementById('finalResults').classList.remove('hidden');
+            document.getElementById('scoreDisplay').textContent = `Puntuación: ${score}/3 (${percentage}%)`;
+            document.getElementById('completionDate').textContent = new Date().toLocaleDateString('es-ES');
+            
+            updateProgress();
+        }
+
+        function restartCourse() {
+            currentModule = 1;
+            document.querySelectorAll('.module').forEach(module => module.classList.add('hidden'));
+            document.getElementById('module1').classList.remove('hidden');
+            updateProgress();
+            
+            // Reset all states
+            cargoWeights = [25, 35, 40, 20];
+            selectedWeather = '';
+            document.getElementById('weatherInfo').classList.add('hidden');
+            document.getElementById('weatherResult').classList.add('hidden');
+            document.getElementById('riskQuestions').classList.add('hidden');
+            document.getElementById('trafficResults').classList.add('hidden');
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993be92a4025b6f5',t:'MTc2MTMzNDQ1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
